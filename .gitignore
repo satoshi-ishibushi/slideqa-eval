@@ -1,0 +1,9 @@
+.env*
+!.env.template
+dataset/*
+!dataset/README.md
+models/
+runs/
+__pycache__/
+.venv/
+slurm-*.out

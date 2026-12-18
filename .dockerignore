@@ -1,0 +1,10 @@
+**
+!src/
+!src/*.py
+!tests/
+!tests/*.py
+!scripts/
+!scripts/*.sh
+!config/
+!config/*.yaml
+!requirements.txt

@@ -1,0 +1,22 @@
+FROM python:3.11-slim
+WORKDIR /app
+
+# Install CPU-only PyTorch and torchvision from the official CPU wheel index.
+RUN python -m pip install --no-cache-dir \
+    torch==2.8.0 torchvision==0.23.0 \
+    --index-url https://download.pytorch.org/whl/cpu
+
+COPY requirements.txt .
+RUN python -m pip install --no-cache-dir -r requirements.txt && python -m pip check
+
+COPY src src
+COPY config config
+COPY scripts scripts
+COPY tests tests
+
+ENV HF_HUB_OFFLINE=1 HF_HOME=/tmp/hf PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+
+RUN python -c 'import torch; assert torch.version.cuda is None; from transformers import Qwen3_5ForConditionalGeneration, Gemma4ForConditionalGeneration' \
+    && python -m unittest discover -s tests
+
+CMD ["bash"]
