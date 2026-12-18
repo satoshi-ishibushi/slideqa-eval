@@ -1,7 +1,7 @@
 dataset:
   jsonl: "dataset/slide-hierarchical-qa_v1/qa/**/*.jsonl"
   image_root: "dataset/slide-hierarchical-qa_v1/images"
-  strip_prefix: "../../../../images/"
+  strip_prefix: "../../../images/"
 output: runs/v1
 selected: [qwen35-4b, qwen35-9b, gemma4-e4b]
 models:

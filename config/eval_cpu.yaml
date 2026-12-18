@@ -1,14 +1,14 @@
 dataset:
   jsonl: "dataset/slide-hierarchical-qa_v1/qa/**/*.jsonl"
   image_root: "dataset/slide-hierarchical-qa_v1/images"
-  strip_prefix: "../../../../images/"
+  strip_prefix: "../../../images/"
 output: runs/cpu
 # Start with one 4B model on CPU. Override with --model as needed.
 selected: [qwen35-4b]
 models:
   qwen35-4b: {family: qwen35, path: /models/Qwen3.5-4B}
-  #qwen35-9b: {family: qwen35, path: /models/Qwen3.5-9B}
-  #gemma4-e4b: {family: gemma4, path: /models/gemma-4-E4B-it}
+  qwen35-9b: {family: qwen35, path: /models/Qwen3.5-9B}
+  gemma4-e4b: {family: gemma4, path: /models/gemma-4-E4B-it}
 inference:
   device: cpu
   prompt: "スライドだけを根拠に質問に答えてください。回答は質問と同じ言語で、必要な情報を漏らさず、前置きや思考過程を含めず簡潔に記述してください。"

@@ -82,12 +82,29 @@ docker run --rm --network none --user "$(id -u):$(id -g)" \
   slideqa:cpu bash scripts/analyze.sh --config config/eval_cpu.yaml
 ```
 
-ホストで直接実行する場合は CPU 版 PyTorch と torchvision、requirements.txt の依存関係をインストールし、YAML の models.path をホストのパスに変更してください。
+### Linux ホストの `.venv` で実行する
+
+Docker を使わずに CPU で試す場合は、プロジェクト直下で以下を実行します。Python 3.11 以上と `venv` が必要です。Ubuntu / Debian で `venv` が使えない場合は、使用する Python に対応する `python3-venv` などをインストールしてください。
 
 ```bash
-bash scripts/infer.sh --config config/eval_cpu.yaml
-bash scripts/evaluate.sh --config config/eval_cpu.yaml
-bash scripts/analyze.sh --config config/eval_cpu.yaml
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install torch==2.8.0 torchvision==0.23.0 \
+  --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements.txt
+python -m pip check
+bash scripts/infer.sh --help
+python -m unittest discover -s tests
+```
+
+ここまではモデルや API キーがなくても確認できます。実データで推論するときは、データとモデルを配置し、同梱のホスト用設定 [config/eval_cpu_local.yaml](config/eval_cpu_local.yaml) を使います。設定をコピーする必要はありません。
+
+既定では `models/Qwen3.5-4B` からモデルを読み込み、`runs/cpu-local` に結果を保存します。モデルを別の場所に置いた場合は `models.qwen35-4b.path` を変更してください。最初は `dataset.jsonl` に単一の QA ファイルを指定すると、対象を絞って試せます。
+
+```bash
+bash scripts/infer.sh --config config/eval_cpu_local.yaml
+bash scripts/evaluate.sh --config config/eval_cpu_local.yaml
+bash scripts/analyze.sh --config config/eval_cpu_local.yaml
 ```
 
 CPUはGPUより処理に時間がかかり、4BのFP32重みだけでも約16GBのメモリを使用します。追加メモリを含め十分なRAMを確保してください。bfloat16 も指定可能ですが、CPUとモデルの対応に依存します。GPU用の scripts/container.sh と scripts/submit.sh は従来どおりGPU推論専用です。CPU推論時は上記の直接起動を使用してください。実機でのモデル推論とDockerビルドは未検証です。

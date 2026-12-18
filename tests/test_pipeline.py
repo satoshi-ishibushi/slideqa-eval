@@ -26,7 +26,7 @@ class Pipeline(unittest.TestCase):
         if os.getenv("QA_FIXTURE"):
             self.file.write_bytes(Path(os.environ["QA_FIXTURE"]).read_bytes())
         else:
-            rows = [dict(slide_id="s", image_path="../../../../dataset/p/slide.png",
+            rows = [dict(slide_id="s", image_path="../../../images/p/slide.png",
                          qa_id=str(i), question=f"question {i}", answer="A", level=f"L{i}",
                          main_category=dict(category_id="CU", subcategory_id="CU-02"),
                          dependent_qa_ids=[str(i+1)] if i < 4 else []) for i in range(1, 5)]
